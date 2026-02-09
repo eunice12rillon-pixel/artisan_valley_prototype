@@ -36,7 +36,6 @@ const ProductDetail = () => {
       return;
     }
     try {
-      // Upsert to handle adding or updating quantity
       const { error } = await supabase
         .from("carts")
         .upsert(

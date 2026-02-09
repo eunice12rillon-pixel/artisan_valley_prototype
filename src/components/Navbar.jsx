@@ -12,7 +12,9 @@ const Navbar = ({ user, role }) => {
           .from("carts")
           .select("quantity")
           .eq("user_id", user.id);
-        setCartCount(data.reduce((sum, item) => sum + item.quantity, 0));
+        if (data) {
+          setCartCount(data.reduce((sum, item) => sum + item.quantity, 0));
+        }
       };
       fetchCart();
     }
@@ -23,46 +25,82 @@ const Navbar = ({ user, role }) => {
   };
 
   return (
-    <nav className="navbar bg-white p-4">
-      <div className="flex-1">
-        <Link to="/" className="artisan-logo">
-          Artisan Alley
-        </Link>
-      </div>
-      <div className="flex-none">
-        <Link to="/products" className="btn btn-ghost">
-          Products
-        </Link>
-        {user ? (
-          <>
-            <Link to="/profile" className="btn btn-ghost">
-              Profile
+    <nav className="bg-white shadow-md sticky top-0 z-50">
+      <div className="container mx-auto px-4">
+        <div className="flex items-center justify-between h-16">
+          {/* Logo */}
+          <Link
+            to="/"
+            className="text-2xl font-bold text-primary-700 hover:text-primary-800 transition-colors"
+          >
+            Artisan Alley
+          </Link>
+
+          {/* Navigation Links */}
+          <div className="flex items-center space-x-4">
+            <Link
+              to="/products"
+              className="text-gray-700 hover:text-primary-700 px-3 py-2 rounded-md font-medium transition-colors"
+            >
+              Products
             </Link>
-            {role === "admin" && (
-              <Link to="/admin" className="btn btn-ghost">
-                Admin
-              </Link>
+
+            {user ? (
+              <>
+                <Link
+                  to="/profile"
+                  className="text-gray-700 hover:text-primary-700 px-3 py-2 rounded-md font-medium transition-colors"
+                >
+                  Profile
+                </Link>
+
+                {role === "admin" && (
+                  <Link
+                    to="/admin"
+                    className="text-gray-700 hover:text-primary-700 px-3 py-2 rounded-md font-medium transition-colors"
+                  >
+                    Admin
+                  </Link>
+                )}
+
+                {/* Cart with Badge */}
+                <Link
+                  to="/cart"
+                  className="relative text-gray-700 hover:text-primary-700 px-3 py-2 rounded-md font-medium transition-colors"
+                >
+                  Cart
+                  {cartCount > 0 && (
+                    <span className="absolute -top-1 -right-1 bg-accent-500 text-black text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">
+                      {cartCount}
+                    </span>
+                  )}
+                </Link>
+
+                <button
+                  onClick={handleLogout}
+                  className="bg-accent-500 hover:bg-accent-600 text-black px-4 py-2 rounded-lg font-semibold transition-colors"
+                >
+                  Logout
+                </button>
+              </>
+            ) : (
+              <>
+                <Link
+                  to="/login"
+                  className="bg-secondary-500 hover:bg-secondary-600 text-white px-4 py-2 rounded-lg font-semibold transition-colors"
+                >
+                  Login
+                </Link>
+                <Link
+                  to="/signup"
+                  className="bg-accent-500 hover:bg-accent-600 text-black px-4 py-2 rounded-lg font-semibold transition-colors"
+                >
+                  Signup
+                </Link>
+              </>
             )}
-            <div className="cart-icon">
-              <Link to="/cart" className="btn btn-ghost">
-                Cart
-              </Link>
-              {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
-            </div>
-            <button onClick={handleLogout} className="btn btn-secondary">
-              Logout
-            </button>
-          </>
-        ) : (
-          <>
-            <Link to="/login" className="btn btn-primary">
-              Login
-            </Link>
-            <Link to="/signup" className="btn btn-secondary">
-              Signup
-            </Link>
-          </>
-        )}
+          </div>
+        </div>
       </div>
     </nav>
   );

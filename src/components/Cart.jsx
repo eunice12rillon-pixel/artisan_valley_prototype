@@ -31,7 +31,6 @@ const Cart = ({ user }) => {
     } else {
       await supabase.from("carts").update({ quantity }).eq("id", id);
     }
-    // Re-fetch to update UI
     window.location.reload();
   };
 

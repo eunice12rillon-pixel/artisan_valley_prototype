@@ -26,7 +26,6 @@ const CheckoutForm = ({ user, cartItems, total }) => {
     if (error) {
       alert(error.message);
     } else {
-      // Create order in Supabase (simulate payment success)
       const { data: order } = await supabase
         .from("orders")
         .insert({
@@ -44,7 +43,7 @@ const CheckoutForm = ({ user, cartItems, total }) => {
           price: item.products.price,
         })),
       );
-      await supabase.from("carts").delete().eq("user_id", user.id); // Clear cart
+      await supabase.from("carts").delete().eq("user_id", user.id); 
       alert("Payment successful!");
       navigate("/profile");
     }

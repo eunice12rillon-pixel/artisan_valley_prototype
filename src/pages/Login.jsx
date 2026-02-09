@@ -24,45 +24,65 @@ const Login = () => {
   };
 
   return (
-    <div className="container mx-auto p-4 max-w-md">
-      <h1 className="text-3xl font-bold text-center mb-4">
-        Login to Artisan Alley
-      </h1>
-      <form onSubmit={handleLogin} className="card bg-white p-6 shadow-lg">
-        <div className="form-control mb-4">
-          <label className="label">Email</label>
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="input input-bordered"
-            required
-          />
+    <div className="min-h-screen bg-gradient-to-br from-primary-50 via-white to-accent-50 py-12 px-4">
+      <div className="container mx-auto max-w-md">
+        <div className="bg-white rounded-2xl shadow-xl p-8">
+          <h1 className="text-3xl font-bold text-center mb-2 text-primary-800">
+            Login to Artisan Alley
+          </h1>
+          <p className="text-center text-gray-600 mb-6">
+            Welcome back! Sign in to continue your creative journey.
+          </p>
+
+          <form onSubmit={handleLogin} className="space-y-6">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Email Address
+              </label>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@example.com"
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all placeholder:text-gray-400"
+                required
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Password
+              </label>
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all placeholder:text-gray-400"
+                required
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="w-full bg-secondary-500 hover:bg-secondary-600 text-white py-3 rounded-lg font-semibold transition-colors shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+              disabled={loading}
+            >
+              {loading ? "Logging in..." : "Login"}
+            </button>
+          </form>
+
+          <p className="text-center mt-6 text-gray-600">
+            Don't have an account?{" "}
+            <Link
+              to="/signup"
+              className="text-primary-700 hover:text-primary-800 font-semibold"
+            >
+              Sign up
+            </Link>
+          </p>
         </div>
-        <div className="form-control mb-4">
-          <label className="label">Password</label>
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="input input-bordered"
-            required
-          />
-        </div>
-        <button
-          type="submit"
-          className="btn btn-primary w-full"
-          disabled={loading}
-        >
-          {loading ? "Logging in..." : "Login"}
-        </button>
-      </form>
-      <p className="text-center mt-4">
-        Don't have an account?{" "}
-        <Link to="/signup" className="link">
-          Sign up
-        </Link>
-      </p>
+      </div>
     </div>
   );
 };
